@@ -1,0 +1,28 @@
+<form th:action="@{/hr/add-employee}" th:object="${employee}" method="post">
+
+    <!-- AGE -->
+    <div>
+        <label>Tuổi:</label>
+        <input type="number" th:field="*{age}" />
+
+        <!-- Hiển thị lỗi -->
+        <p style="color:red"
+           th:if="${#fields.hasErrors('age')}"
+           th:errors="*{age}">
+        </p>
+    </div>
+
+    <!-- EMAIL -->
+    <div>
+        <label>Email:</label>
+        <input type="text" th:field="*{email}" />
+
+        <p style="color:red"
+           th:if="${#fields.hasErrors('email')}"
+           th:errors="*{email}">
+        </p>
+    </div>
+
+    <button type="submit">Submit</button>
+
+</form>
